@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- <link rel="stylesheet" href="css/output.css"> -->
+</head>
+<body>
+    <header>
+        <h1 class="titre">FloraDesk</h1>
+    </header>
+    <main>
+        <section class="Météo">
+          <h1 class="T-meteo">Météo de la librairie</h1>
+          <div class="meteo">
+            <div class="ville">
+                <label for="ville">ville</label>
+                <select name="ville" id="ville">
+                    <option value="Safi">safi</option>
+                    <option value="Rabat">Rabat</option>
+                    <option value="casablanca">casablanca</option>
+                    <option value="Agadir">Agadir</option>
+                </select>
+            </div>
+              <button id="btn_meteo">voir la météo</button>
+         </div>
+
+        </section>
+
+        <section class="dashbord">
+            <article>
+                <p>Références</p>
+                <h1 class="reference"></h1>
+            </article>
+            <article>
+                <p>Unités en stock</p>
+                <h1 class="stock"></h1>
+            </article>
+            <article>
+                <p>valeur du stock</p>
+                <h1 class="prix_total"></h1>
+            </article>
+        </section>
+        
+    <section class="outils">
+    <div class="recherche">
+        <label for="recherche">Rechercher</label>
+        <input type="search" id="recherche" placeholder="Nom commun ou scientifique">
+    </div>
+
+    <div class="champ">
+        <label for="categorie">Catégorie</label>
+        <select id="categorie">
+            <option value="all">Toutes</option>
+            <option>Plante d'intérieur</option>
+            <option>Aromatique</option>
+            <option>Arbre fruitier</option>
+            <option>Succulente</option>
+        </select>
+    </div>
+
+    <div class="champ">
+        <label for="tri">Trier par</label>
+        <select id="tri">
+            <option value="nom-asc">Nom A-Z</option>
+            <option value="nom-desc">Nom Z-A</option>
+            <option value="prix-asc">Prix croissant</option>
+            <option value="prix-desc">Prix décroissant</option>
+            <option value="qte-asc">Quantité croissante</option>
+            <option value="qte-desc">Quantité décroissante</option>
+        </select>
+    </div>
+    <button id="btn_ajouter">Ajouter une plante</button>
+</section>
+
+
+<section class="produits">
+    <h2>Inventaire</h2>
+    <p id="chargement" hidden>Chargement de l'inventaire…</p>
+    <div id="liste" class="liste"></div>
+    <p id="vide" hidden>Aucune plante trouvée.</p>
+</section>
+
+
+    </main>
+</body>
+</html>
