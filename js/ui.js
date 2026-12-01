@@ -1,4 +1,5 @@
 const plants=document.querySelector('.liste')
+const chargement = document.querySelector('#chargement')
 const vide =document.getElementById('vide')
 
 export const afficherPlanetes = (plantes)=>{
@@ -19,10 +20,24 @@ export const afficherPlanetes = (plantes)=>{
                          <div>
                           <button class='modifier'>modifier</button>
                           <button class='suprimer'>suprrimer</button>
-        
                                            `
             plants.append(cart)
       });
       
       
 }
+
+export function addchargement(){
+    chargement.hidden =true
+}
+
+export function removechargement (){
+    chargement.hidden =false
+}
+
+const erreur= document.querySelector('#erreur')
+export function msgerreur(){
+   erreur.textContent ='erreur de charegement'
+   erreur.hidden = false
+}
+
