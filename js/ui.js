@@ -1,17 +1,17 @@
 const plants=document.querySelector('.liste')
 const chargement = document.querySelector('#chargement')
-const vide =document.getElementById('vide')
+const msgvide =document.getElementById('vide')
 
 export const afficherPlanetes = (plantes)=>{
       if (plantes.length > 0) {
-       vide.hidden = true
+       msgvide.hidden = true
      } else {
-       vide.hidden = false
+       msgvide.hidden = false
      }
     plantes.forEach(p => {
         const cart = document.createElement('article')
         cart.className='article'
-        cart.innerHTML =`<img src='${p.image}'>
+        cart.innerHTML =`<img src="${p.image}" alt="${p.name}">
                          <div class='info'>
                            <h2 class='name'>${p.name}</h2>
                            <p class='categorie'>${p.category}</p>
@@ -28,11 +28,11 @@ export const afficherPlanetes = (plantes)=>{
 }
 
 export function addchargement(){
-    chargement.hidden =true
+    chargement.hidden =false
 }
 
 export function removechargement (){
-    chargement.hidden =false
+    chargement.hidden =true
 }
 
 const erreur= document.querySelector('#erreur')
