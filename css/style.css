@@ -8,12 +8,24 @@ body {
 }
 
 /* ===== Header ===== */
-header { background: #0f172a; color: #fff; }
-.titre {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 1.25rem 1rem;
-  font-size: 1.5rem;
+header { background: #0f172a; color: #fff; 
+ display: flex;
+  gap: 20px;
+  padding: 10px;
+}
+h1 {
+  
+  
+  color: #27a17b;
+  
+}
+.Dask{
+  color: #f1f5f9;
+}
+.logo{
+  width: 70px;
+  border-radius: 40%;
+
 }
 main {
   max-width: 72rem;
@@ -225,5 +237,44 @@ button:hover{
 
 }
 
+/* formulaire */
+.formulaire {
+  margin: auto;
+  width: 20rem;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 10px;
+}
 
 
+.formulaire h2 {
+  margin-bottom: 1rem;
+}
+
+
+
+.formulaire label {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.formulaire input,
+.formulaire select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #fff;
+}
+
+.formulaire .boutons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.erreur {
+  color: #b91c1c;
+  font-size: 0.8rem;
+}
