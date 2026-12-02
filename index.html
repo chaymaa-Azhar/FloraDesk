@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- <link rel="stylesheet" href="css/output.css"> -->
 </head>
 <body>
     <header>
-        <h1 class="titre">FloraDesk</h1>
+        <img src="/src/images/image.png" alt="logo" class="logo">
+        <h1>Flora<span class="Dask">Desk</span></h1>
     </header>
     <main>
         <section class="Météo">
@@ -75,15 +75,66 @@
     <button id="btn_ajouter">Ajouter une plante</button>
 </section>
 
+<dialog id="form-ajout" class="formulaire">
+    <h2>Ajouter une plante</h2>
 
-<section class="produits">
+    <form id="form" novalidate>
+        <div class="champ">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom">
+            <p class="erreur_nom" data-for="nom"></p>
+        </div>
+
+        <div class="champ">
+            <label for="categorie-form">Catégorie</label>
+            <select id="categorie-form" name="categorie" required>
+                <option>Plante d'intérieur</option>
+                <option>Aromatique</option>
+                <option>Arbre fruitier</option>
+                <option>Succulente</option>
+            </select>
+        </div>
+
+        <div class="champ">
+            <label for="exposition">Exposition</label>
+            <select id="exposition" name="exposition" required>
+                <option>Soleil</option>
+                <option>Mi-ombre</option>
+                <option>Ombre</option>
+            </select>
+        </div>
+
+        <div class="champ">
+            <label for="quantity">Quantité</label>
+            <input type="text" id="quantity" name="quantite" required>
+            <p class="erreur_quantity" data-for="quantite"></p>
+        </div>
+
+        <div class="champ">
+            <label for="prix">Prix unitaire (DH)</label>
+            <input type="text" id="prix" name="prix" required>
+            <p class="erreur_prix" data-for="prix"></p>
+        </div>
+
+        <div class="champ">
+            <label for="image">URL image (optionnel)</label>
+            <input type="text" id="image" name="image" placeholder="https://..." required>
+            <p class="erreur" data-for="image"></p>
+        </div>
+
+        <div class="boutons">
+            <button type="reset" id="btn_annuler">Annuler</button>
+            <button type="submit" id="submit">Enregistrer</button>
+        </div>
+    </form>
+</dialog>
+
     <h2>Inventaire</h2>
     <p id="chargement" hidden>Chargement de l'inventaire…</p>
     <div id="liste" class="liste"></div>
     <p id="vide" hidden>Aucune plante trouvée.</p>
-</section>
-
-
+    <p id="erreur" hidden></p>
     </main>
+<script type="module" src="/js/main.js"></script>
 </body>
 </html>

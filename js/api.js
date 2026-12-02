@@ -1,4 +1,4 @@
-const plants = './js/plants.json'
+const plants = './plants.json'
 export const fetchplants = async ()=>{
     const  reponce = await fetch(plants)
     if(!reponce.ok){
