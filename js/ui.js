@@ -4,7 +4,7 @@ const msgvide = document.getElementById('vide')
 const erreur = document.querySelector('#erreur')
 
 export const afficherPlanetes = (plantes) => {
-  plants.innerHTML = '' // N-khwiw l-qdim qbel ma n-affichiw
+  plants.innerHTML = '' 
 
   if (plantes.length > 0) {
     msgvide.hidden = true
@@ -15,6 +15,7 @@ export const afficherPlanetes = (plantes) => {
   plantes.forEach(p => {
     const cart = document.createElement('article')
     cart.className = 'article'
+    cart.dataset.id=p.id
     cart.innerHTML = `
       <img src="${p.image}" alt="${p.name}">
       <div class='info'>
@@ -52,8 +53,16 @@ const ajouter = document.querySelector('#btn_ajouter')
 const annuler = document.querySelector('#btn_annuler')
 const formulaire = document.querySelector('.formulaire')
 
-ajouter.addEventListener('click', () => formulaire.showModal())
-annuler.addEventListener('click', () => formulaire.close())
+ajouter.addEventListener('click', () =>{
+    viderFormulaire() 
+    formulaire.showModal()}
+)
+
+annuler.addEventListener('click', () =>{
+    viderFormulaire()
+     formulaire.close()}
+)
+
 
 // Regex & Validation
 const nom = document.querySelector('#nom')
@@ -64,11 +73,11 @@ const erreurPrix = document.querySelector('.erreur_prix')
 const erreur_quantity = document.querySelector('.erreur_quantity')
 
 function validerNom(nom) {
-  return /^[\p{L}\s'-]{3,}$/u.test(nom.trim())
+  return /^[\p{L}\s'-]{3,}$/u.test(nom.trim()) //unicode
 }
 
 function validerPrix(prix) {
-  return /^\d+(\.\d{1,3})?$/.test(prix.trim())
+  return /^\d+(\.\d{1,2})?$/.test(prix.trim())
 }
 
 function validerQuantity(quantity) {
@@ -85,4 +94,44 @@ export function valideregex() {
   erreur_quantity.textContent = quantityOK ? '' : 'Entrez une quantité valide'
 
  
+}
+
+
+
+
+// ==============================
+// MODIFIER UNE PLANTE
+
+export function remplirFormulaire(plante) {
+  viderFormulaire()
+
+  nom.value = plante.name
+  prix.value = plante.price
+  quantity.value = plante.quantity
+  
+  document.querySelector('#categorie-form').value = plante.category
+  document.querySelector('#exposition').value = plante.exposition
+  if (document.querySelector('#watering')) {
+    document.querySelector('#watering').value = plante.watering || 'Modéré'
+  }
+  document.querySelector('#image').value = plante.image || ''
+
+  formulaire.querySelector('h2').textContent = 'Modifier une plante'
+
+  formulaire.showModal()
+}
+
+
+// ==============================
+// VIDER LE FORMULAIRE
+export function viderFormulaire() {
+
+  document.querySelector('#form').reset()  //w----------
+
+  erreurNom.textContent = ''
+  erreurPrix.textContent = ''
+  erreur_quantity.textContent = ''
+
+  formulaire.querySelector('h2').textContent = 'Ajouter une plante'
+
 }
