@@ -93,7 +93,7 @@ export function valideregex() {
   erreurPrix.textContent = prixOk ? '' : 'Entrez un prix valide'
   erreur_quantity.textContent = quantityOK ? '' : 'Entrez une quantité valide'
 
- 
+  return nomOk && prixOk && quantityOK
 }
 
 
@@ -135,3 +135,6 @@ export function viderFormulaire() {
   formulaire.querySelector('h2').textContent = 'Ajouter une plante'
 
 }
+
+
+

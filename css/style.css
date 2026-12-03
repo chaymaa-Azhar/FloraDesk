@@ -278,3 +278,7 @@ button:hover{
   color: #b91c1c;
   font-size: 0.8rem;
 }
+
+#stock_critique{
+ width: 100px;
+}
