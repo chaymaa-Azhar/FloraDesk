@@ -188,6 +188,7 @@ main {
   }
 }
 
+
 /* article */
 .liste {
   display: grid;
@@ -282,3 +283,4 @@ button:hover{
 #stock_critique{
  width: 100px;
 }
+

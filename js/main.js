@@ -1,12 +1,10 @@
 import { fetchplants } from './api.js'
 import { afficherPlanetes, addchargement, removechargement, msgerreur, valideregex,viderFormulaire,remplirFormulaire } from './ui.js'
 
+
 let idEnModification = null
 let plantes = [] 
 
-// function sauvegarderLocal() {
-//   localStorage.setItem('floradesk_plants', JSON.stringify(plantes))
-// }
 
 async function demarer() {
   try {
@@ -36,7 +34,6 @@ const btnAjouter= document.querySelector('#btn_ajouter')
 
 
 
-// Réinitialiser idEnModification quand on clique sur Ajouter
 btnAjouter.addEventListener('click', () => {
   idEnModification = null
 })
@@ -45,7 +42,7 @@ form.addEventListener('submit', (e) => {
   e.preventDefault()
   if (!valideregex()) return
 
-   const donneesPlante={ // N-pushiw f tableau dyal data
+   const donneesPlante={ 
     name: nom.value.trim(),
     category: category.value,
     exposition: exposition.value,
@@ -55,11 +52,11 @@ form.addEventListener('submit', (e) => {
   }
    if(idEnModification !== null){
       
-      plantes=plantes.map(p=>p.id === idEnModification ? {...p,...donneesPlante}:p) //.....
+      plantes=plantes.map(p=>p.id === idEnModification ? {...p,...donneesPlante}:p) 
    }else{
-      plantes.push({id:Date.now(),...donneesPlante}) //....
+      plantes.push({id:Date.now(),...donneesPlante}) 
    }
-  actualiserAffichage() //............
+  actualiserAffichage() 
   viderFormulaire()
   form.reset()
   formulaire.close()
@@ -67,15 +64,13 @@ form.addEventListener('submit', (e) => {
 })
 
 
-// DELETE / UPDATE
+
 listeContainer.addEventListener('click', (e) => {
   const carte = e.target.closest('.article')
-  if (!carte) return
 
   const id = carte.dataset.id
-  // Bouton Modifier
   if (e.target.classList.contains('modifier')) {
-    const planteAModifier = plantes.find(p => p.id === id)
+    const planteAModifier = plantes.find(p => p.id == id)
     console.log(planteAModifier)
     if (planteAModifier) {
       idEnModification = id
@@ -83,7 +78,7 @@ listeContainer.addEventListener('click', (e) => {
     }
   }
 
-  // Bouton Supprimer
+
   if (e.target.classList.contains('suprimer')) {
     const confirmer = confirm('Voulez-vous vraiment supprimer cette plante ?')
     if (confirmer) {
@@ -127,11 +122,10 @@ function mettreAJourDashboard(plantes) {
 
 }
 
-//......................
+
 function actualiserAffichage() {
   let resultat = [...plantes]
 
-  // Recherche
   const terme = inputRecherche.value.trim().toLowerCase() 
   if (terme) {
       resultat=resultat.filter(p =>
@@ -139,7 +133,6 @@ function actualiserAffichage() {
     )
   }
 
-  // Catégorie
   const cat =  selectCategorie.value 
   if (cat !== 'all') {
     resultat=resultat.filter(p => p.category === cat)
@@ -163,9 +156,6 @@ function actualiserAffichage() {
   mettreAJourDashboard(plantes)
 }
 
-
-
-// Événements de recherche, filtre et tri
 inputRecherche.addEventListener('input', actualiserAffichage)
 selectCategorie.addEventListener('change', actualiserAffichage)
 selectTri.addEventListener('change', actualiserAffichage)
@@ -180,6 +170,10 @@ critique.addEventListener('click',()=>{
    const resultat=plantes.filter(p => p.quantity <= 5)
   afficherPlanetes(resultat)
 })
+
+
+
+
 
 
 

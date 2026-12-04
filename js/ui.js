@@ -3,6 +3,7 @@ const chargement = document.querySelector('#chargement')
 const msgvide = document.getElementById('vide')
 const erreur = document.querySelector('#erreur')
 
+
 export const afficherPlanetes = (plantes) => {
   plants.innerHTML = '' 
 
@@ -48,7 +49,6 @@ export function msgerreur() {
   erreur.hidden = false
 }
 
-// Dialog
 const ajouter = document.querySelector('#btn_ajouter')
 const annuler = document.querySelector('#btn_annuler')
 const formulaire = document.querySelector('.formulaire')
@@ -64,7 +64,7 @@ annuler.addEventListener('click', () =>{
 )
 
 
-// Regex & Validation
+// Regex 
 const nom = document.querySelector('#nom')
 const prix = document.querySelector('#prix')
 const quantity = document.querySelector('#quantity')
@@ -99,8 +99,7 @@ export function valideregex() {
 
 
 
-// ==============================
-// MODIFIER UNE PLANTE
+
 
 export function remplirFormulaire(plante) {
   viderFormulaire()
@@ -122,8 +121,8 @@ export function remplirFormulaire(plante) {
 }
 
 
-// ==============================
-// VIDER LE FORMULAIRE
+
+
 export function viderFormulaire() {
 
   document.querySelector('#form').reset()  //w----------
