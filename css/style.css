@@ -142,7 +142,6 @@ main {
   cursor: pointer;
 }
 
-<<<<<<< Updated upstream
 /* Tablette */
 @media (max-width: 1023px) {
   .dashbord {
@@ -155,8 +154,6 @@ main {
     grid-column: 1/-1;
   }
 }
-=======
->>>>>>> Stashed changes
 
 /* Mobile */
 @media (max-width: 576px) {
@@ -170,8 +167,6 @@ main {
   .Météo select {
     width: 100%;
   }
-<<<<<<< Updated upstream
-=======
 
   .liste {
     grid-template-columns: 1fr;
@@ -276,7 +271,6 @@ button:hover{
 
 .formulaire h2 {
   margin-bottom: 1rem;
->>>>>>> Stashed changes
 }
 
 
