@@ -51,7 +51,7 @@ main {
 /* Ligne : ville + bouton */
 .meteo {
   display: flex;
-  gap: 3rem;
+  gap: 1rem;
   align-items: flex-end;
 }
 
@@ -172,56 +172,22 @@ main {
 }
 
 /* Mobile */
-@media (max-width: 576px) {
+@media (max-width: 639px) {
   .meteo,
   .dashbord,
   .outils {
     flex-direction: column;
     align-items: stretch;
   }
-
   .Météo select {
     width: 100%;
   }
   .liste{
     display: grid;
     grid-template-columns: repeat(2,1fr);
-
-  .liste {
-    grid-template-columns: 1fr;
   }
 }
 
-.inputville{
-  width: 130px;
-  height: 20px;
-  border-radius: 10px;
-  padding: 10px;
-}
-.inputville :hover{
-  border-color: #27a17b;
-  
-}
-
-
-
-/* Tablette */
-@media (min-width: 577px) and (max-width: 992px) {
-  .dashbord {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  .dashbord :last-child {
-    grid-column: 1 / -1;
-  }
-
-  .liste {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-}
 
 /* article */
 .liste {
@@ -263,26 +229,14 @@ main {
   background: #b91c1c;
 }
 button{
-
   background-color: #334155;
   padding: 8px;
   border-radius: 20%;
-
- 
-   padding: 9px;
-  border-radius: 10%;
-  background: #0f172a;
-  color: #fff;
-  font-size: 1rem;
-  cursor: pointer;
-
-
 }
 button:hover{
   transform: translateY(-4px);
 
 }
-
 
 /* formulaire */
 .formulaire {
@@ -296,7 +250,6 @@ button:hover{
 
 .formulaire h2 {
   margin-bottom: 1rem;
-
 }
 
 
@@ -330,6 +283,3 @@ button:hover{
 #stock_critique{
  width: 100px;
 }
-
-
-
