@@ -1,5 +1,5 @@
-import { fetchplants } from './api.js'
-import { afficherPlanetes, addchargement, removechargement, msgerreur, valideregex,viderFormulaire,remplirFormulaire } from './ui.js'
+import { fetchplants,fetchMeteoVille } from './api.js'
+import { afficherPlanetes, addchargement, removechargement, msgerreur, valideregex,viderFormulaire,remplirFormulaire,afficherMeteo,chargementMeteo,erreurMeteo} from './ui.js'
 
 
 let idEnModification = null
@@ -89,14 +89,7 @@ listeContainer.addEventListener('click', (e) => {
 })
 
 
-
-
-
-
-
-
-
-// Elements Dashboard & Filtres
+// Dashboard & Filtres
 const refEl = document.querySelector('.reference')
 const stockEl = document.querySelector('.stock')
 const prixTotalEl = document.querySelector('.prix_total')
@@ -107,7 +100,6 @@ const selectTri = document.querySelector('#tri')
 
 // Mettre à jour les statistiques du Dashboard
 function mettreAJourDashboard(plantes) {
-  if (!refEl || !stockEl || !prixTotalEl) return
   const totalRefs = plantes.length
   const totalUnites = plantes.reduce((acc, p) => acc + Number(p.quantity), 0)
 
@@ -164,6 +156,36 @@ selectTri.addEventListener('change', actualiserAffichage)
 
 
 
+
+const selectVille = document.querySelector('#ville')
+const btnMeteo = document.querySelector('#btn_meteo')
+const btn_ville = document.querySelector('.btn_ville')
+const inputville=document.querySelector('.inputville')
+
+async function chargerMeteo(ville) {
+  console.log('Charger météo pour la ville :', ville)
+  try {
+    chargementMeteo()
+    const data = await fetchMeteoVille(ville)
+    afficherMeteo(data)
+  } catch (error) {
+    erreurMeteo()
+  }
+}
+
+  btnMeteo.addEventListener('click', () => {
+    chargerMeteo(selectVille.value)
+  })
+  btn_ville.addEventListener('click',(e)=>{
+    chargerMeteo(inputville.value)
+  })
+
+
+
+
+
+
+//button
 const critique = document.querySelector('#stock_critique')
 
 critique.addEventListener('click',()=>{

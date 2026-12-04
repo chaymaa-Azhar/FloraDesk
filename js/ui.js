@@ -125,7 +125,7 @@ export function remplirFormulaire(plante) {
 
 export function viderFormulaire() {
 
-  document.querySelector('#form').reset()  //w----------
+  document.querySelector('#form').reset()  
 
   erreurNom.textContent = ''
   erreurPrix.textContent = ''
@@ -135,5 +135,25 @@ export function viderFormulaire() {
 
 }
 
+
+
+
+const meteoResultat = document.getElementById('resultat-meteo')
+
+export function chargementMeteo() {
+  meteoResultat.innerHTML = `<p>Chargement de la météo…</p>`
+}
+
+export function erreurMeteo() {
+  meteoResultat.innerHTML = `<p>Impossible de récupérer la météo ou ville introuvable</p>`
+}
+
+export function afficherMeteo(data) {
+  meteoResultat.innerHTML = `
+    <p><strong>Ville :</strong> ${data.ville}</p>
+    <p><strong>Température actuelle :</strong> ${data.temperature}  </p>
+    <p><strong>Vent :</strong> ${data.vent} km/h | <strong>Précipitations :</strong> ${data.precipitations} mm</p>
+    <p><strong>time:</stronge> ${data.time}</p>  `
+}
 
 
